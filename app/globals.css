@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fc;
+  --foreground: #1a1a2e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+/* Markdown output styles */
+.markdown-body h1 { font-size: 1.375rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: #1a1a2e; }
+.markdown-body h2 { font-size: 1.125rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #1a1a2e; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.25rem; }
+.markdown-body h3 { font-size: 1rem; font-weight: 600; margin: 0.875rem 0 0.375rem; color: #374151; }
+.markdown-body p { margin: 0.5rem 0; line-height: 1.7; }
+.markdown-body ul, .markdown-body ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+.markdown-body li { margin: 0.25rem 0; line-height: 1.6; }
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.875rem; }
+.markdown-body th { background: #f3f4f6; font-weight: 600; padding: 0.5rem 0.75rem; text-align: left; border: 1px solid #e5e7eb; }
+.markdown-body td { padding: 0.5rem 0.75rem; border: 1px solid #e5e7eb; }
+.markdown-body tr:nth-child(even) td { background: #fafafa; }
+.markdown-body code { background: #f3f4f6; padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.875em; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+.markdown-body pre { background: #1e1e2e; border-radius: 8px; padding: 1rem; margin: 0.75rem 0; overflow-x: auto; }
+.markdown-body pre code { background: none; padding: 0; color: #cdd6f4; font-size: 0.8125rem; }
+.markdown-body blockquote { border-left: 3px solid #7c3aed; padding-left: 1rem; color: #6b7280; margin: 0.5rem 0; }
+.markdown-body strong { font-weight: 600; color: #111827; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Streaming cursor */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink::after {
+  content: '▋';
+  animation: blink 0.8s infinite;
+  color: #7c3aed;
+  margin-left: 2px;
 }
