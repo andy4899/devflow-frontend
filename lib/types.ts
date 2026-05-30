@@ -44,6 +44,38 @@ export interface StepState {
   input: string
   output: string
   status: 'idle' | 'loading' | 'done' | 'error'
+  modifyInput: string
+  /** 仅表设计步骤使用 */
+  tableMode: 'new' | 'existing'
+  existingTableDdl: string
+}
+
+export interface WorkflowConfig {
+  includeBackend: boolean
+  includeFrontend: boolean
+  includeOverview: boolean
+  includeDetail: boolean
+}
+
+export const DEFAULT_WORKFLOW: WorkflowConfig = {
+  includeBackend: true,
+  includeFrontend: false,
+  includeOverview: true,
+  includeDetail: true,
+}
+
+export function getVisibleSteps(config: WorkflowConfig): StepConfig[] {
+  return STEPS.filter((step) => {
+    if (step.group === 'common') return true
+    if (step.group === 'backend') {
+      if (!config.includeBackend) return false
+      if (step.type === 'overview') return config.includeOverview
+      if (step.type === 'detail') return config.includeDetail
+      return true
+    }
+    if (step.group === 'frontend') return config.includeFrontend
+    return true
+  })
 }
 
 export interface GenerateRequest {
